@@ -1,0 +1,6 @@
+{
+  "name": "CampusPulse",
+  "description": "Campus student community hub featuring the AI Club, Computational Intelligence, and Cultural Events with live QR check-in, RSVPs, CSV attendance export, and member discussions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-success: #047857;
+  --color-on-success: #ffffff;
+  --color-success-container: #d1fae5;
+  --color-on-success-container: #065f46;
+
+  --color-light-primary: #3525cd;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #4f46e5;
+  --color-light-on-primary-container: #ffffff;
+  --color-light-secondary: #58579b;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #e2dfff;
+  --color-light-on-secondary-container: #140f54;
+  --color-light-tertiary: #7e3000;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #ffdbcc;
+  --color-light-on-tertiary-container: #351000;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #93000a;
+  --color-light-background: #fcf8ff;
+  --color-light-on-background: #1b1b24;
+  --color-light-surface: #ffffff;
+  --color-light-surface-dim: #dcd8e5;
+  --color-light-surface-bright: #fcf8ff;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f5f2ff;
+  --color-light-surface-container: #f0ecf9;
+  --color-light-surface-container-high: #eae6f4;
+  --color-light-surface-container-highest: #e4e1ee;
+  --color-light-on-surface: #1b1b24;
+  --color-light-surface-variant: #e3e0f4;
+  --color-light-on-surface-variant: #464555;
+  --color-light-outline: #777587;
+  --color-light-outline-variant: #c7c4d8;
+  --color-light-inverse-surface: #302f39;
+  --color-light-inverse-on-surface: #f3effc;
+  --color-light-inverse-primary: #c3c0ff;
+
+  --radius-sm: 6px;
+  --radius-default: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 16px;
+
+  --font-display: "Red Hat Text", system-ui, sans-serif;
+  --font-headline: "Red Hat Text", system-ui, sans-serif;
+  --font-title: "Red Hat Text", system-ui, sans-serif;
+  --font-body: "Radio Canada Big", system-ui, sans-serif;
+  --font-label: "Radio Canada Big", system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--color-light-background);
+    color: var(--color-light-on-background);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-headline);
+  }
+}
+
+.text-display-lg {
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  line-height: 1.125;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.text-headline-lg {
+  font-size: clamp(1.625rem, 2.8vw, 2.25rem);
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+
+.text-headline-md {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+.text-title-lg {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.text-title-md {
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.text-body-lg {
+  font-size: 1.125rem;
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+.text-body-md {
+  font-size: 0.9375rem;
+  line-height: 1.47;
+  font-weight: 400;
+}
+
+.text-label-lg {
+  font-size: 0.9375rem;
+  line-height: 1.33;
+  letter-spacing: 0.006em;
+  font-weight: 600;
+}
+
+.text-label-sm {
+  font-size: 0.75rem;
+  line-height: 1.33;
+  letter-spacing: 0.015em;
+  font-weight: 600;
+}
+
+.text-mono-md {
+  font-size: 0.875rem;
+  line-height: 1.43;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

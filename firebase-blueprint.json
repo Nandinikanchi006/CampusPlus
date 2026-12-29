@@ -1,0 +1,361 @@
+{
+  "entities": {
+    "Organizer": {
+      "title": "Organizer",
+      "description": "Authorized club leader email entry granting organizer console, QR code generation, and attendance export access.",
+      "type": "object",
+      "properties": {
+        "emailKey": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "clubScope": {
+          "type": "string",
+          "enum": ["all", "ai-club", "comp-intel", "cultural"]
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["emailKey", "email", "clubScope", "addedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student profile containing personal contact and academic fields used to auto-fill attendance check-in forms.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "major": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "year": {
+          "type": "string",
+          "enum": ["", "1st Year", "2nd Year", "3rd Year", "4th Year", "Graduate", "Faculty / Staff"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "email", "studentId", "major", "year", "updatedAt"]
+    },
+    "QrSession": {
+      "title": "QrSession",
+      "description": "Organizer-managed attendance session whose QR code points to the built-in CampusPulse check-in form.",
+      "type": "object",
+      "properties": {
+        "sessionCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "clubId": {
+          "type": "string",
+          "enum": ["ai-club", "comp-intel", "cultural"]
+        },
+        "sessionName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "sharedInAnnouncements": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "sessionCode",
+        "clubId",
+        "sessionName",
+        "active",
+        "sharedInAnnouncements",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Immutable student check-in submission saved for CSV export by organizers.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "sessionCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "major": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "year": {
+          "type": "string",
+          "enum": ["1st Year", "2nd Year", "3rd Year", "4th Year", "Graduate", "Faculty / Staff"]
+        },
+        "checkedInAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "sessionCode", "name", "email", "studentId", "major", "year", "checkedInAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Club feed entry including organizer notices, shared QR check-in cards, and member discussion replies.",
+      "type": "object",
+      "properties": {
+        "clubId": {
+          "type": "string",
+          "enum": ["ai-club", "comp-intel", "cultural"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 140
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "type": {
+          "type": "string",
+          "enum": ["notice", "qr-share", "chat"]
+        },
+        "eventDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "venue": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "sessionCode": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "sessionName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 140
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "authorRole": {
+          "type": "string",
+          "enum": ["organizer", "member"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["clubId", "title", "body", "type", "authorUid", "authorName", "authorRole", "createdAt"]
+    },
+    "CulturalMemory": {
+      "title": "CulturalMemory",
+      "description": "Completed cultural event memory card posted by members with caption and photo.",
+      "type": "object",
+      "properties": {
+        "eventTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "eventDate": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 600
+        },
+        "imageSrc": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 450000
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "eventTitle",
+        "eventDate",
+        "caption",
+        "imageSrc",
+        "visibility",
+        "authorUid",
+        "authorName",
+        "createdAt"
+      ]
+    },
+    "EventRsvp": {
+      "title": "EventRsvp",
+      "description": "Per-user RSVP record for upcoming AI Club and Computational Intelligence events.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "eventId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "clubId": {
+          "type": "string",
+          "enum": ["ai-club", "comp-intel"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "eventId", "clubId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/organizers/{emailKey}": {
+      "schema": { "$ref": "#/entities/Organizer" },
+      "description": "Authorized organizer email allowlist for role-based access control."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profile documents."
+    },
+    "/qrSessions/{sessionCode}": {
+      "schema": { "$ref": "#/entities/QrSession" },
+      "description": "Organizer-created QR check-in sessions."
+    },
+    "/qrSessions/{sessionCode}/attendance/{uid}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Submitted student attendance records scoped to each session."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Club announcements, shared QR cards, and member discussion replies."
+    },
+    "/culturalMemories/{memoryId}": {
+      "schema": { "$ref": "#/entities/CulturalMemory" },
+      "description": "Member-submitted memories and photos from past cultural events."
+    },
+    "/eventRsvps/{rsvpId}": {
+      "schema": { "$ref": "#/entities/EventRsvp" },
+      "description": "Signed-in student RSVPs keyed by uid_eventId."
+    }
+  }
+}

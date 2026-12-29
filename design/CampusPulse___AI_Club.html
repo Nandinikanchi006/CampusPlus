@@ -1,0 +1,689 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusPulse — AI Club</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f6a5159443be339a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'light-primary': '#3525CD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4F46E5',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#58579B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2DFFF',
+        'light-on-secondary-container': '#140F54',
+        'light-tertiary': '#7E3000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCC',
+        'light-on-tertiary-container': '#351000',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF8FF',
+        'light-on-background': '#1B1B24',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#DCD8E5',
+        'light-surface-bright': '#FCF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2FF',
+        'light-surface-container': '#F0ECF9',
+        'light-surface-container-high': '#EAE6F4',
+        'light-surface-container-highest': '#E4E1EE',
+        'light-on-surface': '#1B1B24',
+        'light-surface-variant': '#E3E0F4',
+        'light-on-surface-variant': '#464555',
+        'light-outline': '#777587',
+        'light-outline-variant': '#C7C4D8',
+        'light-inverse-surface': '#302F39',
+        'light-inverse-on-surface': '#F3EFFC',
+        'light-inverse-primary': '#C3C0FF',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1D00A5',
+        'dark-primary-container': '#4F46E5',
+        'dark-on-primary-container': '#DAD7FF',
+        'dark-secondary': '#C3C0FF',
+        'dark-on-secondary': '#2A276A',
+        'dark-secondary-container': '#413F82',
+        'dark-on-secondary-container': '#E2DFFF',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571F00',
+        'dark-tertiary-container': '#A44100',
+        'dark-on-tertiary-container': '#FFD2BE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#13121B',
+        'dark-on-background': '#E4E1EE',
+        'dark-surface': '#1B1B24',
+        'dark-surface-dim': '#13121B',
+        'dark-surface-bright': '#393842',
+        'dark-surface-container-lowest': '#0E0D16',
+        'dark-surface-container-low': '#1B1B24',
+        'dark-surface-container': '#1F1F28',
+        'dark-surface-container-high': '#2A2933',
+        'dark-surface-container-highest': '#35343E',
+        'dark-on-surface': '#E4E1EE',
+        'dark-surface-variant': '#464555',
+        'dark-on-surface-variant': '#C7C4D8',
+        'dark-outline': '#918FA1',
+        'dark-outline-variant': '#464555',
+        'dark-inverse-surface': '#E4E1EE',
+        'dark-inverse-on-surface': '#302F39',
+        'dark-inverse-primary': '#4D44E3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared Header Navigation -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin sm:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../campuspulse-landing/CampusPulseLanding.html" class="inline-flex items-center gap-2.5 text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary">
+            <i data-lucide="qr-code" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">CampusPulse</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../campuspulse-landing/CampusPulseLanding.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Overview</a>
+          <a href="../ai-club/AIClubPage.html" aria-current="page" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">AI Club</a>
+          <a href="../computational-intelligence/ComputationalIntelligencePage.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Comp. Intelligence</a>
+          <a href="../cultural-event/CulturalEventPage.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Cultural Events</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#join-club" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Join Club</span>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Drawer -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-light-outline-variant bg-light-surface px-page-margin py-gutter-md">
+        <nav aria-label="Mobile" class="flex flex-col gap-gutter-sm">
+          <a href="../campuspulse-landing/CampusPulseLanding.html" class="py-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Overview</a>
+          <a href="../ai-club/AIClubPage.html" aria-current="page" class="py-2 font-label text-label-lg text-light-primary">AI Club</a>
+          <a href="../computational-intelligence/ComputationalIntelligencePage.html" class="py-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Comp. Intelligence</a>
+          <a href="../cultural-event/CulturalEventPage.html" class="py-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Cultural Events</a>
+          <a href="#join-club" class="mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">Join Club</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. AI Club Intro Hero -->
+      <section class="bg-light-background pt-12 pb-12 lg:pt-16 lg:pb-16 border-b border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin sm:px-gutter-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <div class="flex flex-wrap items-center gap-2">
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                  <i data-lucide="cpu" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span data-design-text-token="label-sm">Student AI Collective</span>
+                </span>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">
+                  <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">340+ Active Builders</span>
+                </span>
+              </div>
+
+              <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+                Build Real AI Systems Together on Campus
+              </h1>
+
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">
+                We are a student-run engineering community shipping open-source machine learning tools, hosting weekend hackathons, and running weekly build nights with instant QR check-in.
+              </p>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md">
+                <a href="#join-club" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change shadow-sm">
+                  <i data-lucide="sparkles" class="w-5 h-5" aria-hidden="true"></i>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Join Club</span>
+                </a>
+                <a href="#hackathons" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-light-surface text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <i data-lucide="terminal" class="w-5 h-5" aria-hidden="true"></i>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Hackathons</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Club Quick Metrics Card -->
+            <div class="lg:col-span-5">
+              <div class="p-gutter-lg rounded-xl bg-light-surface border border-light-outline-variant shadow-sm flex flex-col gap-gutter-lg">
+                <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+                  <div>
+                    <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Spring Build Lab</p>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Wednesdays · Engineering 204</p>
+                  </div>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md px-3 py-1 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-light-primary tabular-nums">CP-AI-101</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-gutter-md">
+                  <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+                    <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">28</p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Shipped Projects</p>
+                  </div>
+                  <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+                    <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">$12K</p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Hackathon Grants</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between text-light-on-surface-variant">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">GPU Cluster Access Included</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Open to all majors</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Upcoming Hackathons -->
+      <section id="hackathons" class="py-section bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin sm:px-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-10">
+            <div class="max-w-2xl flex flex-col gap-gutter-sm">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+                Upcoming Hackathons
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                Team up for 24-hour and weekend sprints. Scan your team&#39;s CampusPulse QR at check-in to unlock API credits.
+              </p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface-variant tabular-nums">3 Events This Semester</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Hackathon 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface border border-light-outline-variant shadow-sm">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">FEB 14–15</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Open</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">CampusAgents 24h Hack</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Build multi-step campus utility agents. Teams of 2–4 compete for $4,500 in compute and hardware prizes.
+                </p>
+              </div>
+              <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Student Union Ballroom</span>
+                <button type="button" data-rsvp-btn class="px-3.5 py-1.5 rounded-DEFAULT bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm transition-colors duration-state-change">RSVP</button>
+              </footer>
+            </article>
+
+            <!-- Hackathon 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface border border-light-outline-variant shadow-sm">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">MAR 08</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Waitlist</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">Edge Vision Sprint</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Deploy real-time computer vision models onto Jetson Nano boards provided at the lab check-in desk.
+                </p>
+              </div>
+              <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Robotics Atrium</span>
+                <button type="button" data-rsvp-btn class="px-3.5 py-1.5 rounded-DEFAULT bg-light-surface text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-sm transition-colors duration-state-change">Join Waitlist</button>
+              </footer>
+            </article>
+
+            <!-- Hackathon 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface border border-light-outline-variant shadow-sm">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">APR 18–20</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Open</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">AI for Civic Good</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Cross-department hackathon partnering with Accessibility Services and Campus Sustainability teams.
+                </p>
+              </div>
+              <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Innovation Hub</span>
+                <button type="button" data-rsvp-btn class="px-3.5 py-1.5 rounded-DEFAULT bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm transition-colors duration-state-change">RSVP</button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Project Showcase Grid -->
+      <section id="projects" class="py-section bg-light-background">
+        <div class="max-w-[1200px] mx-auto px-page-margin sm:px-gutter-lg">
+          <div class="max-w-2xl mb-10 flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+              Student Project Showcase
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Built and demoed by club members during weekly build nights and semester showcases.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Project 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col rounded-lg bg-light-surface border border-light-outline-variant shadow-sm overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAowdR5ySqme1iaiIPoOFdGJ-Nh3B34jdeumpKoXyrvRWApx1FKAHdYNgrEKSGmovIPNBJhBzb6csgzWUayCTzL-JhVljNqVWLYcGTPgLncwvzKxABvez_X8KcR5VHB8Yg7XJpUbBaSd06LZxgQRTWu6SgYGOJZVzvlFYSRqleH-RC7SbPSLSJwFRehRO20OCvSTPvTMAhNeGfBv3yK8bd2kPwX607V8ce3nTFnBCkt3ubOANhmBwod9f2JDQ" alt="Campus rover running real-time computer vision on a lab workbench" class="w-full h-48 object-cover" data-stitch-original-src="f3c9eddea2ef5db0===../../images/ai_vision_project.jpg">
+              <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">QuadNav Vision Rover</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Sidewalk obstacle detection and autonomous campus delivery prototype trained on 14k campus frames.
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">PyTorch</span>
+                  <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">YOLOv8</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col rounded-lg bg-light-surface border border-light-outline-variant shadow-sm overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAc13fZh54sNFoZZdJnspF_5NP9RSWUo7vNiPeonJwv7KRzkxWclJ2BLgJPTzCW4kPuPcNqgnspijgW1iHYzISWYarMcUI5kUXhk9gi8hHqawj7QDdBxHQbC7uv4qwMF91NWmNooLbsIdB0zII9aJaY62ukeSA8I8kN-XXHKlk2PZxhwUCC-p4oZNEoqA5pRS9TV4qXWbdDLaiiLqCYUJjq2oBgC1vef8-fD91Hc_D65jdE_6dy6w" alt="Student laptop displaying neural network graph visualization in AI lab" class="w-full h-48 object-cover" data-stitch-original-src="c2d394afb32ead01===../../images/ai_llm_tutor.jpg">
+              <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">SyllabusGraph Tutor</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Retrieval-augmented study assistant indexing lecture slides and past exam rubrics for 18 STEM courses.
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">RAG</span>
+                  <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">TypeScript</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col rounded-lg bg-light-surface border border-light-outline-variant shadow-sm overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBf0q5yjaH3PDmKQnJQ5Z-58NhswmDxbYxBnzwXvDooV2UCyw3-QHiYxr7WMX48X8FPhciBPYvEEYqTFpp3ySiR5DhDfFMB4CtIqGJGzloKsmYX7QeM4WEA34i2oL3t23htunUGvd7S9YBwKfgdcOGbTMJHirv1Xbr-7dlnUdT0dN9tHwl-yXRC_MK5tnnrsuzjTSFx_MZtRX_3ln2GedTy_YkZrbhKmL4rxoaA9SRlp9qLO-owsq8Z" alt="Autonomous micro-drone hovering inside an indoor engineering atrium" class="w-full h-48 object-cover" data-stitch-original-src="ed23505b1cdbad6b===../../images/ai_drone_swarm.jpg">
+              <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">SwarmSim Micro-Drones</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Decentralized collision-avoidance policy learned in simulation and transferred to three indoor quadcopters.
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">RL</span>
+                  <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">ROS 2</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Leader Dashboard -->
+      <section id="leader-dashboard" class="py-section bg-light-surface-container-low border-t border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin sm:px-gutter-lg">
+          <div class="max-w-2xl mb-10 flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+              Club Leader Dashboard
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Generate a live check-in QR code for tonight&#39;s session, export attendance CSVs in one click, and post announcements to the member chat feed.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <!-- Left: Live QR Code Generator & CSV Export -->
+            <div class="lg:col-span-6 p-gutter-lg rounded-xl bg-light-surface border border-light-outline-variant shadow-sm flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+                <div class="flex items-center gap-2.5">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-secondary-container text-light-primary">
+                    <i data-lucide="qr-code" class="w-5 h-5" aria-hidden="true"></i>
+                  </span>
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Live Event QR Generator</h3>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">AI Club Check-In Desk</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">
+                  <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                  <span id="ai-qr-count">54 checked in</span>
+                </span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-gutter-md items-center p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+                <div class="p-3 rounded-lg bg-light-surface border border-light-outline-variant shrink-0">
+                  <svg viewBox="0 0 120 120" class="w-28 h-28 text-light-on-surface" role="img" aria-label="AI Club Event QR Code">
+                    <rect x="6" y="6" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"></rect>
+                    <rect x="16" y="16" width="12" height="12" rx="2" fill="currentColor"></rect>
+                    <rect x="82" y="6" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"></rect>
+                    <rect x="92" y="16" width="12" height="12" rx="2" fill="currentColor"></rect>
+                    <rect x="6" y="82" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"></rect>
+                    <rect x="16" y="92" width="12" height="12" rx="2" fill="currentColor"></rect>
+                    <rect x="48" y="8" width="8" height="8" rx="1.5" fill="currentColor"></rect>
+                    <rect x="64" y="8" width="8" height="8" rx="1.5" fill="currentColor"></rect>
+                    <rect x="48" y="24" width="16" height="8" rx="1.5" fill="currentColor"></rect>
+                    <rect x="8" y="48" width="8" height="8" rx="1.5" fill="currentColor"></rect>
+                    <rect x="24" y="48" width="16" height="8" rx="1.5" fill="currentColor"></rect>
+                    <rect x="48" y="48" width="24" height="24" rx="4" fill="#3525CD"></rect>
+                    <rect x="82" y="48" width="16" height="8" rx="1.5" fill="currentColor"></rect>
+                    <rect x="106" y="48" width="8" height="16" rx="1.5" fill="currentColor"></rect>
+                    <rect x="16" y="64" width="16" height="8" rx="1.5" fill="currentColor"></rect>
+                    <rect x="82" y="64" width="8" height="8" rx="1.5" fill="currentColor"></rect>
+                    <rect x="48" y="82" width="8" height="16" rx="1.5" fill="currentColor"></rect>
+                    <rect x="64" y="82" width="16" height="8" rx="1.5" fill="currentColor"></rect>
+                    <rect x="88" y="82" width="26" height="8" rx="1.5" fill="currentColor"></rect>
+                    <rect x="64" y="98" width="8" height="16" rx="1.5" fill="currentColor"></rect>
+                    <rect x="82" y="98" width="16" height="16" rx="2" fill="currentColor"></rect>
+                    <rect x="106" y="98" width="8" height="16" rx="1.5" fill="currentColor"></rect>
+                  </svg>
+                </div>
+
+                <div class="flex-1 w-full flex flex-col gap-gutter-sm">
+                  <label class="flex flex-col gap-1">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Session Name</span>
+                    <input id="ai-qr-input" type="text" value="Wednesday Build Night · RAG Agents" class="w-full px-3 py-2 rounded-DEFAULT bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none font-body text-body-md">
+                  </label>
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <span id="ai-qr-code-badge" data-design-text-token="mono-md" class="font-mono text-mono-md px-2.5 py-1 rounded-DEFAULT bg-light-surface border border-light-outline-variant text-light-primary tabular-nums">CP-AI-409</span>
+                    <button id="ai-qr-refresh-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm transition-colors duration-state-change">
+                      <i data-lucide="refresh-cw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      <span>Generate QR</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant">
+                <p id="ai-csv-status" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Automated attendance sheet ready (54 rows).</p>
+                <button id="ai-csv-export-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-light-surface text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-sm transition-colors duration-state-change shrink-0">
+                  <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Export CSV Attendance</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Embedded Live Chat Feed -->
+            <div class="lg:col-span-6 p-gutter-lg rounded-xl bg-light-surface border border-light-outline-variant shadow-sm flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between gap-2 pb-gutter-md border-b border-light-outline-variant">
+                <div class="flex items-center gap-2.5">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-secondary-container text-light-primary">
+                    <i data-lucide="messages-square" class="w-5 h-5" aria-hidden="true"></i>
+                  </span>
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Club Announcements &amp; Chat</h3>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Live member discussion feed</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Live</span>
+              </div>
+
+              <div id="ai-chat-feed" class="flex flex-col gap-gutter-sm">
+                <div class="p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-label text-label-sm text-light-primary">Announcement · Maya Lin (President)</span>
+                    <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">18:05</span>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface">Pizza is outside Engineering 204! Scan the QR code above to unlock tonight&#39;s GPU cluster credits.</p>
+                </div>
+
+                <div class="p-3 rounded-lg bg-light-surface border border-light-outline-variant">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-label text-label-sm text-light-on-surface">Jordan Park · Member</span>
+                    <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">18:08</span>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Looking for one backend teammate for CampusAgents 24h Hack—DM if you know FastAPI!</p>
+                </div>
+              </div>
+
+              <form id="ai-chat-form" class="flex items-center gap-2 pt-2 border-t border-light-outline-variant">
+                <input id="ai-chat-input" type="text" required placeholder="Post an announcement or reply..." class="flex-1 px-3.5 py-2.5 rounded-DEFAULT bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none font-body text-body-md">
+                <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-DEFAULT bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm transition-colors duration-state-change shrink-0">
+                  <i data-lucide="send" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Post</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Join Club CTA -->
+      <section id="join-club" class="py-section bg-light-background border-t border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin sm:px-gutter-lg">
+          <div class="max-w-2xl mx-auto p-gutter-lg sm:p-gutter-xl rounded-xl bg-light-surface border border-light-outline-variant shadow-sm">
+            <div class="text-center flex flex-col gap-gutter-sm mb-6">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+                Join the AI Club This Semester
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Drop your campus email to get our Wednesday build-night QR pass and Discord invite.
+              </p>
+            </div>
+
+            <form id="ai-join-form" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Your Name</span>
+                <input type="text" required placeholder="Alex Rivera" class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none font-body text-body-md">
+              </label>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">University Email</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="absolute left-3.5 text-light-on-surface-variant pointer-events-none">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                  </span>
+                  <input type="email" required placeholder="alex@university.edu" class="w-full pl-10 pr-3.5 py-2.5 rounded-DEFAULT bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none font-body text-body-md">
+                </div>
+              </label>
+
+              <div class="sm:col-span-2 pt-2">
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Join Club</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </div>
+            </form>
+
+            <div id="ai-join-success" hidden role="status" class="mt-4 p-4 rounded-lg bg-success-container text-on-success-container flex items-center gap-3">
+              <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+              <p data-design-text-token="body-md" class="font-body text-body-md">Welcome to the AI Club! Your Wednesday build-night pass is on its way.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-light-surface border-t border-light-outline-variant py-8">
+      <div class="max-w-[1200px] mx-auto px-page-margin sm:px-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-2 text-light-on-surface">
+          <i data-lucide="qr-code" class="w-4 h-4 text-light-primary" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">CampusPulse</span>
+        </div>
+        <nav aria-label="Footer" class="flex flex-wrap items-center justify-center gap-gutter-md text-light-on-surface-variant">
+          <a href="../campuspulse-landing/CampusPulseLanding.html" class="font-label text-label-sm hover:text-light-primary">Overview</a>
+          <a href="../ai-club/AIClubPage.html" class="font-label text-label-sm hover:text-light-primary">AI Club</a>
+          <a href="../computational-intelligence/ComputationalIntelligencePage.html" class="font-label text-label-sm hover:text-light-primary">Comp. Intelligence</a>
+          <a href="../cultural-event/CulturalEventPage.html" class="font-label text-label-sm hover:text-light-primary">Cultural Events</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+
+      document.querySelectorAll('[data-rsvp-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.textContent = 'Confirmed';
+          btn.className = 'px-3.5 py-1.5 rounded-DEFAULT bg-success-container text-on-success-container font-label text-label-sm';
+        });
+      });
+
+      const joinForm = document.getElementById('ai-join-form');
+      const joinSuccess = document.getElementById('ai-join-success');
+      if (joinForm && joinSuccess) {
+        joinForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          joinSuccess.hidden = false;
+        });
+      }
+
+      // Leader Dashboard: QR Generator, CSV Export, Live Chat
+      const aiQrInput = document.getElementById('ai-qr-input');
+      const aiQrBadge = document.getElementById('ai-qr-code-badge');
+      const aiQrBtn = document.getElementById('ai-qr-refresh-btn');
+      const aiQrCount = document.getElementById('ai-qr-count');
+      let aiCount = 54;
+      if (aiQrBtn && aiQrBadge) {
+        aiQrBtn.addEventListener('click', () => {
+          const codeNum = Math.floor(100 + Math.random() * 900);
+          aiQrBadge.textContent = `CP-AI-${codeNum}`;
+          aiCount += 1;
+          if (aiQrCount) aiQrCount.textContent = `${aiCount} checked in`;
+          if (aiQrInput && !aiQrInput.value.trim()) {
+            aiQrInput.value = 'Wednesday Build Night · RAG Agents';
+          }
+        });
+      }
+
+      const aiCsvBtn = document.getElementById('ai-csv-export-btn');
+      const aiCsvStatus = document.getElementById('ai-csv-status');
+      if (aiCsvBtn && aiCsvStatus) {
+        aiCsvBtn.addEventListener('click', () => {
+          aiCsvStatus.textContent = `Exported ai-club-attendance.csv (${aiCount} rows) — ready for import.`;
+          aiCsvStatus.className = 'font-body text-body-md text-success';
+        });
+      }
+
+      const aiChatForm = document.getElementById('ai-chat-form');
+      const aiChatInput = document.getElementById('ai-chat-input');
+      const aiChatFeed = document.getElementById('ai-chat-feed');
+      if (aiChatForm && aiChatInput && aiChatFeed) {
+        aiChatForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const msg = aiChatInput.value.trim();
+          if (!msg) return;
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          const card = document.createElement('div');
+          card.className = 'p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant';
+          const header = document.createElement('div');
+          header.className = 'flex items-center justify-between gap-2 mb-1';
+          const author = document.createElement('span');
+          author.className = 'font-label text-label-sm text-light-primary';
+          author.textContent = 'Club Leader · You';
+          const time = document.createElement('span');
+          time.className = 'font-mono text-label-sm text-light-on-surface-variant tabular-nums';
+          time.textContent = `${hh}:${mm}`;
+          header.append(author, time);
+          const body = document.createElement('p');
+          body.className = 'font-body text-body-md text-light-on-surface';
+          body.textContent = msg;
+          card.append(header, body);
+          aiChatFeed.appendChild(card);
+          aiChatInput.value = '';
+        });
+      }
+    });
+  </script>
+
+
+</body></html>

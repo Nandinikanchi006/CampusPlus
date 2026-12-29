@@ -1,0 +1,341 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------- Shared Primitives ----------
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn()
+        && request.auth.token.email is string
+        && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function emailToKey(email) {
+      return email.lower().replace('[^a-z0-9_-]', '_');
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedEmail()
+        && request.auth.token.email.lower() == 'kanchinandhini860@gmail.com';
+    }
+
+    function isOrganizer() {
+      return isBootstrappedAdmin()
+        || (
+          isVerifiedEmail()
+          && exists(/databases/$(database)/documents/organizers/$(emailToKey(request.auth.token.email)))
+        );
+    }
+
+    function isValidEmailString(val) {
+      return val is string && val.size() >= 5 && val.size() <= 160 && val.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    function isValidYear(val, allowEmpty) {
+      return val is string && (
+        (allowEmpty && val == '')
+        || val in ['1st Year', '2nd Year', '3rd Year', '4th Year', 'Graduate', 'Faculty / Staff']
+      );
+    }
+
+    function isValidClubId(val) {
+      return val is string && val in ['ai-club', 'comp-intel', 'cultural'];
+    }
+
+    function isValidImageSrc(val) {
+      return val is string
+        && val.size() >= 10
+        && val.size() <= 450000
+        && (
+          val.matches('^https://.*')
+          || val.matches('^data:image/(jpeg|jpg|png|webp);base64,.*')
+        );
+    }
+
+    // ---------- Validation Blueprints ----------
+
+    function isValidOrganizer(data) {
+      return data.keys().hasAll(['emailKey', 'email', 'clubScope', 'addedBy', 'createdAt'])
+        && data.keys().hasOnly(['emailKey', 'email', 'clubScope', 'addedBy', 'createdAt'])
+        && isValidId(data.emailKey)
+        && isValidEmailString(data.email)
+        && data.email == data.email.lower()
+        && data.emailKey == emailToKey(data.email)
+        && data.clubScope in ['all', 'ai-club', 'comp-intel', 'cultural']
+        && isValidId(data.addedBy)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'name', 'email', 'studentId', 'major', 'year', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'name', 'email', 'studentId', 'major', 'year', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 100
+        && isValidEmailString(data.email)
+        && data.email == data.email.lower()
+        && data.studentId is string && data.studentId.size() <= 40
+        && data.major is string && data.major.size() <= 80
+        && isValidYear(data.year, true)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidQrSession(data) {
+      return data.keys().hasAll([
+          'sessionCode', 'clubId', 'sessionName', 'active',
+          'sharedInAnnouncements', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'sessionCode', 'clubId', 'sessionName', 'active',
+          'sharedInAnnouncements', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.sessionCode)
+        && data.sessionCode.size() >= 3 && data.sessionCode.size() <= 64
+        && isValidClubId(data.clubId)
+        && data.sessionName is string && data.sessionName.size() >= 2 && data.sessionName.size() <= 140
+        && data.active is bool
+        && data.sharedInAnnouncements is bool
+        && isValidId(data.createdBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAttendance(data) {
+      return data.keys().hasAll([
+          'uid', 'sessionCode', 'name', 'email',
+          'studentId', 'major', 'year', 'checkedInAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'sessionCode', 'name', 'email',
+          'studentId', 'major', 'year', 'checkedInAt'
+        ])
+        && isValidId(data.uid)
+        && isValidId(data.sessionCode)
+        && data.sessionCode.size() >= 3 && data.sessionCode.size() <= 64
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 100
+        && isValidEmailString(data.email)
+        && data.studentId is string && data.studentId.size() >= 2 && data.studentId.size() <= 40
+        && data.major is string && data.major.size() >= 2 && data.major.size() <= 80
+        && isValidYear(data.year, false)
+        && data.checkedInAt is timestamp;
+    }
+
+    function isValidAnnouncement(data) {
+      return data.keys().hasAll([
+          'clubId', 'title', 'body', 'type',
+          'authorUid', 'authorName', 'authorRole', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'clubId', 'title', 'body', 'type',
+          'eventDate', 'venue', 'sessionCode', 'sessionName',
+          'authorUid', 'authorName', 'authorRole', 'createdAt'
+        ])
+        && isValidClubId(data.clubId)
+        && data.title is string && data.title.size() <= 140
+        && data.body is string && data.body.size() >= 1 && data.body.size() <= 1000
+        && data.type in ['notice', 'qr-share', 'chat']
+        && (!('eventDate' in data) || (data.eventDate is string && data.eventDate.size() <= 60))
+        && (!('venue' in data) || (data.venue is string && data.venue.size() <= 100))
+        && (!('sessionCode' in data) || (data.sessionCode is string && data.sessionCode.size() <= 64))
+        && (!('sessionName' in data) || (data.sessionName is string && data.sessionName.size() <= 140))
+        && isValidId(data.authorUid)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 100
+        && data.authorRole in ['organizer', 'member']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidCulturalMemory(data) {
+      return data.keys().hasAll([
+          'eventTitle', 'eventDate', 'caption', 'imageSrc',
+          'visibility', 'authorUid', 'authorName', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'eventTitle', 'eventDate', 'caption', 'imageSrc',
+          'visibility', 'authorUid', 'authorName', 'createdAt'
+        ])
+        && data.eventTitle is string && data.eventTitle.size() >= 2 && data.eventTitle.size() <= 120
+        && data.eventDate is string && data.eventDate.size() >= 2 && data.eventDate.size() <= 40
+        && data.caption is string && data.caption.size() >= 2 && data.caption.size() <= 600
+        && isValidImageSrc(data.imageSrc)
+        && data.visibility == 'public'
+        && isValidId(data.authorUid)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 100
+        && data.createdAt is timestamp;
+    }
+
+    function isValidEventRsvp(data) {
+      return data.keys().hasAll(['uid', 'eventId', 'clubId', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'eventId', 'clubId', 'createdAt'])
+        && isValidId(data.uid)
+        && isValidId(data.eventId) && data.eventId.size() >= 2 && data.eventId.size() <= 64
+        && data.clubId in ['ai-club', 'comp-intel']
+        && data.createdAt is timestamp;
+    }
+
+    // ---------- Collection Rules ----------
+
+    match /organizers/{emailKey} {
+      allow get: if isVerifiedEmail() && isValidId(emailKey)
+        && (emailKey == emailToKey(request.auth.token.email) || isOrganizer());
+      allow list: if isOrganizer();
+      allow create: if isVerifiedEmail()
+        && isValidId(emailKey)
+        && isValidOrganizer(incoming())
+        && incoming().emailKey == emailKey
+        && incoming().addedBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && isOrganizer();
+      allow update: if false;
+      allow delete: if isVerifiedEmail()
+        && isValidId(emailKey)
+        && emailKey != emailToKey('kanchinandhini860@gmail.com')
+        && isOrganizer();
+    }
+
+    match /users/{uid} {
+      allow get: if isVerifiedEmail() && isValidId(uid)
+        && (uid == request.auth.uid || isOrganizer());
+      allow list: if isOrganizer();
+      allow create: if isVerifiedEmail()
+        && isValidId(uid)
+        && uid == request.auth.uid
+        && isValidUserProfile(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().email == request.auth.token.email.lower()
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedEmail()
+        && isValidId(uid)
+        && uid == request.auth.uid
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'studentId', 'major', 'year', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /qrSessions/{sessionCode} {
+      allow get: if isVerifiedEmail() && isValidId(sessionCode);
+      allow list: if isVerifiedEmail()
+        && (existing().sharedInAnnouncements == true || isOrganizer());
+      allow create: if isVerifiedEmail()
+        && isValidId(sessionCode)
+        && isValidQrSession(incoming())
+        && incoming().sessionCode == sessionCode
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isOrganizer();
+      allow update: if isVerifiedEmail()
+        && isValidId(sessionCode)
+        && isValidQrSession(incoming())
+        && incoming().sessionCode == existing().sessionCode
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['sessionName', 'active', 'sharedInAnnouncements', 'updatedAt'])
+        && isOrganizer();
+      allow delete: if isVerifiedEmail() && isValidId(sessionCode) && isOrganizer();
+
+      match /attendance/{uid} {
+        allow get: if isVerifiedEmail() && isValidId(sessionCode) && isValidId(uid)
+          && (uid == request.auth.uid || isOrganizer());
+        allow list: if isOrganizer() && isValidId(sessionCode);
+        allow create: if isVerifiedEmail()
+          && isValidId(sessionCode)
+          && isValidId(uid)
+          && uid == request.auth.uid
+          && isValidAttendance(incoming())
+          && incoming().uid == request.auth.uid
+          && incoming().sessionCode == sessionCode
+          && incoming().checkedInAt == request.time
+          && exists(/databases/$(database)/documents/qrSessions/$(sessionCode))
+          && get(/databases/$(database)/documents/qrSessions/$(sessionCode)).data.active == true;
+        allow update: if false;
+        allow delete: if isVerifiedEmail() && isValidId(sessionCode) && isValidId(uid) && isOrganizer();
+      }
+    }
+
+    match /announcements/{announcementId} {
+      allow get: if isVerifiedEmail() && isValidId(announcementId);
+      allow list: if isVerifiedEmail() && existing().clubId in ['ai-club', 'comp-intel', 'cultural'];
+      allow create: if isVerifiedEmail()
+        && isValidId(announcementId)
+        && isValidAnnouncement(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && (
+          (isOrganizer() && incoming().authorRole == 'organizer' && (
+            incoming().type != 'qr-share'
+            || (
+              'sessionCode' in incoming()
+              && isValidId(incoming().sessionCode)
+              && incoming().sessionCode.size() >= 3
+              && exists(/databases/$(database)/documents/qrSessions/$(incoming().sessionCode))
+            )
+          ))
+          || (!isOrganizer() && incoming().authorRole == 'member' && incoming().type == 'chat')
+        );
+      allow update: if false;
+      allow delete: if isVerifiedEmail()
+        && isValidId(announcementId)
+        && (existing().authorUid == request.auth.uid || isOrganizer());
+    }
+
+    match /culturalMemories/{memoryId} {
+      allow get: if isValidId(memoryId) && existing().visibility == 'public';
+      allow list: if existing().visibility == 'public';
+      allow create: if isVerifiedEmail()
+        && isValidId(memoryId)
+        && isValidCulturalMemory(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().visibility == 'public'
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerifiedEmail()
+        && isValidId(memoryId)
+        && (existing().authorUid == request.auth.uid || isOrganizer());
+    }
+
+    match /eventRsvps/{rsvpId} {
+      allow get: if isVerifiedEmail() && isValidId(rsvpId)
+        && (resource == null || existing().uid == request.auth.uid || isOrganizer());
+      allow list: if isVerifiedEmail()
+        && (existing().uid == request.auth.uid || isOrganizer());
+      allow create: if isVerifiedEmail()
+        && isValidId(rsvpId)
+        && isValidEventRsvp(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().createdAt == request.time
+        && rsvpId == request.auth.uid + '_' + incoming().eventId;
+      allow update: if false;
+      allow delete: if isVerifiedEmail()
+        && isValidId(rsvpId)
+        && (existing().uid == request.auth.uid || isOrganizer());
+    }
+  }
+}
